@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Local Offline AI Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Local Offline AI Assistant</h1>
+        <div class="header-controls">
+          <label>
+            Model:
+            <select id="model-select">
+              <option value="llama3.2">llama3.2</option>
+              <option value="phi3">phi3</option>
+            </select>
+          </label>
+          <button id="clear-btn" type="button">Clear chat</button>
+        </div>
+      </header>
+
+      <main class="chat-container">
+        <div id="messages" class="messages"></div>
+      </main>
+
+      <footer class="input-bar">
+        <textarea
+          id="input"
+          rows="2"
+          placeholder="Type your message and press Ctrl+Enter to send..."
+        ></textarea>
+        <button id="send-btn" type="button">Send</button>
+      </footer>
+
+      <div id="error-banner" class="error-banner hidden"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

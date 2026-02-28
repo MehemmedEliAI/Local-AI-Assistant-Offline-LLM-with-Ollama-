@@ -1,0 +1,183 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #4c1d95 0, #020617 55%, #000000 100%);
+  color: #f9fafb;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.75rem;
+  gap: 0.75rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgba(76, 29, 149, 0.95), rgba(124, 58, 237, 0.9));
+  border: 1px solid rgba(216, 180, 254, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.app-header h1 {
+  font-size: 1.05rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.header-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+select {
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #f9fafb;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(216, 180, 254, 0.7);
+  padding: 0.25rem 0.4rem;
+}
+
+button {
+  border-radius: 0.5rem;
+  border: 1px solid rgba(216, 180, 254, 0.8);
+  background: rgba(24, 24, 27, 0.95);
+  color: #f9fafb;
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+button:hover:not(:disabled) {
+  background: rgba(55, 65, 81, 0.95);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chat-container {
+  flex: 1;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.messages {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.message {
+  max-width: 80%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  white-space: pre-wrap;
+}
+
+.message-user {
+  margin-left: auto;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: #fdf4ff;
+  box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35);
+}
+
+.message-assistant {
+  margin-right: auto;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.6);
+}
+
+.message-role {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.message-content {
+  font-size: 0.9rem;
+}
+
+.input-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.input-bar textarea {
+  flex: 1;
+  resize: none;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(167, 139, 250, 0.7);
+  background: rgba(15, 23, 42, 0.95);
+  color: #f9fafb;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.input-bar textarea:focus {
+  outline: 2px solid #a855f7;
+  outline-offset: 1px;
+}
+
+.error-banner {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(220, 38, 38, 0.6);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.5rem;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+}
+
